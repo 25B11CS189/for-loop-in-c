@@ -1,0 +1,38 @@
+\\for loop in c
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+void solve() {
+    int a, b;
+    // Read the starting and ending integers
+    scanf("%d\n%d", &a, &b);
+
+    // Array of strings for numbers 1 to 9 (index 0 is a placeholder)
+    char *words[] = {"", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"};
+
+    // Loop from the starting number 'a' up to and including 'b'
+    for (int i = a; i <= b; i++) {
+        
+        // Rule 1: If i is between 1 and 9 (inclusive)
+        if (i >= 1 && i <= 9) {
+            // Print the word from the array (i corresponds to the index)
+            printf("%s\n", words[i]);
+        } 
+        
+        // Rule 2 & 3: If i is greater than 9
+        else {
+            // Check for even (i % 2 == 0) or odd (i % 2 != 0)
+            if (i % 2 == 0) {
+                printf("even\n");
+            } else {
+                printf("odd\n");
+            }
+        }
+    }
+}
+
+int main() {
+    solve();
+    return 0;
+}
